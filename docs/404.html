@@ -4,7 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
-<title>이유미 공동 양육 초대</title>
+<title>페이지를 찾을 수 없어요</title>
+<!--
+  og 태그는 정적이다 — 링크 미리보기를 만드는 크롤러는 스크립트를 돌리지 않아
+  경로별로 바꿀 수 없다. 이 사이트에서 카톡 미리보기가 쓰이는 404 경로는 이유미
+  초대 링크뿐이라 og 는 초대 문구로 둔다. 탭 제목은 기본을 중립으로 두고 초대
+  경로에서만 스크립트가 바꾼다.
+-->
 <meta property="og:title" content="이유미 공동 양육 초대" />
 <meta property="og:description" content="아기 기록을 이유미에서 함께 봐요" />
 <!--
@@ -13,13 +19,13 @@
     앱이 있으면 앱으로, 없으면 코드를 복사하고 스토어로 보낸다.
     링크 형식·코드 규칙의 원본은 이유미 앱 lib/core/services/invite_service.dart
     (linkPrefix · tokenFromLink · buildShareMessage).
-  - 그 밖의 경로 : 짧은 '페이지를 찾을 수 없어요' 안내.
+  - 그 밖의 경로 : 짧은 '페이지를 찾을 수 없어요' 안내 + 그 앱 첫 화면 링크.
   상대 경로는 요청 주소 기준으로 풀리므로 이 파일 안에서는 절대 주소만 쓴다.
 -->
 <style>
-  :root { --ink:#171719; --sub:#46474C; --bg:#F7F7F8; --box:#FFFFFF; --tint:#FDEBD7; --primary:#FF9200; --primary-text:#A8540F; --line:#E1E2E4; }
+  :root { --ink:#171719; --sub:#46474C; --bg:#F7F7F8; --box:#FFFFFF; --tint:#FDEBD7; --primary:#FF9200; --primary-text:#A8540F; --line:#8A8C92; }
   @media (prefers-color-scheme: dark) {
-    :root { --ink:#F7F7F8; --sub:#AEB0B6; --bg:#000000; --box:#1B1C1E; --tint:#3A2A17; --primary:#FF9200; --primary-text:#FFB65C; --line:#37383C; }
+    :root { --ink:#F7F7F8; --sub:#AEB0B6; --bg:#000000; --box:#1B1C1E; --tint:#3A2A17; --primary:#FF9200; --primary-text:#FFB65C; --line:#6E7076; }
   }
   * { box-sizing:border-box; }
   html, body { margin:0; background:var(--bg); color:var(--ink); }
@@ -36,6 +42,8 @@
   .main { background:var(--primary); color:#171719; }
   .ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
   .note { margin:0; font-size:14px; line-height:22px; color:var(--sub); }
+  .em { color:var(--ink); font-weight:600; }
+  .k { white-space:nowrap; }
   .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); max-width:calc(100% - 32px); padding:12px 20px; border-radius:999px; background:#171719; color:#FFFFFF; font-size:15px; line-height:22px; opacity:0; transition:opacity .2s; pointer-events:none; }
   .toast.on { opacity:1; }
   [hidden] { display:none !important; }
@@ -54,17 +62,21 @@
       <strong id="code"></strong>
     </div>
     <a class="btn main" id="open" href="#">이유미 앱에서 열기</a>
-    <button class="btn ghost" id="install" type="button">코드 복사하고 앱 설치하기</button>
-    <p class="note" id="noteCode" hidden>앱을 설치하고 열면 복사한 코드로 초대를 바로 받을 수 있어요. 초대가 뜨지 않으면 이유미 앱의 [마이] → [초대 코드 입력]에 코드를 넣어 주세요.</p>
+    <p class="note em" id="noApp" hidden>앱이 열리지 않았다면 아래 버튼으로 설치해 주세요.</p>
+    <button class="btn ghost" id="install" type="button">코드 복사하고 설치</button>
+    <div id="copyFail" hidden>
+      <p class="note em">코드를 복사하지 못했어요. 위 코드를 길게 눌러 복사한 뒤 <span class="k">[스토어로 가기]</span>를 눌러 주세요.</p>
+    </div>
+    <a class="btn ghost store" id="toStore" href="https://apps.apple.com/kr/app/id6782919563" hidden>스토어로 가기</a>
+    <p class="note" id="noteCode" hidden>설치한 앱을 열면 복사한 코드로 초대가 떠요. 뜨지 않으면 처음 연 앱은 시작 화면의 <span class="k">[초대 코드를 받았다면]</span>을, 이미 쓰던 앱은 <span class="k">[마이]</span> → <span class="k">[초대 코드 입력]</span>을 눌러 코드를 넣어 주세요.</p>
     <p class="note" id="noteLink" hidden>앱을 설치한 뒤 카카오톡으로 돌아와 이 링크를 한 번 더 눌러 주세요.</p>
-    <p class="note" id="noApp" hidden>앱이 열리지 않았다면 아직 설치하지 않은 거예요. [코드 복사하고 앱 설치하기]를 눌러 주세요.</p>
   </section>
 
   <!-- 링크가 잘린 초대 -->
   <section class="box" id="broken" hidden>
     <p class="brand">이유미</p>
     <h1>초대 링크가 잘렸어요</h1>
-    <p class="sub">받은 메시지의 초대 코드를 이유미 앱의 [마이] → [초대 코드 입력]에 넣어 주세요.</p>
+    <p class="sub">받은 메시지의 초대 코드를 이유미 앱에 넣어 주세요. 처음 연 앱은 시작 화면의 <span class="k">[초대 코드를 받았다면]</span>을, 이미 쓰던 앱은 <span class="k">[마이]</span> → <span class="k">[초대 코드 입력]</span>을 눌러요.</p>
     <a class="btn main store" href="https://apps.apple.com/kr/app/id6782919563">이유미 앱 설치하기</a>
   </section>
 
@@ -72,6 +84,7 @@
   <section class="box" id="notFound">
     <h1>페이지를 찾을 수 없어요</h1>
     <p class="sub">주소가 바뀌었거나 없어진 페이지예요.</p>
+    <a class="btn ghost" id="home" href="#" hidden></a>
   </section>
 
 </div>
@@ -85,7 +98,24 @@
   var ALPHABET = /^[0-9A-HJKMNP-TV-Z]{10}$/;
 
   var m = location.pathname.match(/^\/iyumi\/invite\/([^\/]*)\/?$/);
-  if (!m) return; // 이유미 초대가 아니면 '페이지를 찾을 수 없어요' 그대로.
+  if (!m) {
+    // 이유미 초대가 아니면 '페이지를 찾을 수 없어요' — 나갈 길로 그 앱의 첫
+    // 화면을 잇는다. 사이트 루트(/)에는 첫 화면이 없어 앱별 첫 화면으로 보낸다.
+    var HOMES = { iyumi: '이유미', todok: '토독', coflanet: '커플래닛' };
+    var first = location.pathname.split('/')[1] || '';
+    var home = document.getElementById('home');
+    if (HOMES.hasOwnProperty(first)) {
+      home.href = '/' + first + '/';
+      home.textContent = HOMES[first] + ' 첫 화면으로';
+      home.hidden = false;
+    } else if (history.length > 1) {
+      home.textContent = '이전 페이지로';
+      home.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+      home.hidden = false;
+    }
+    return;
+  }
+  document.title = '이유미 공동 양육 초대';
   document.getElementById('notFound').hidden = true;
 
   var ua = navigator.userAgent || '';
@@ -174,8 +204,16 @@
   document.getElementById('install').addEventListener('click', function () {
     if (!shown) { location.href = store; return; }
     copy(shown, function (ok) {
-      toast(ok ? '초대 코드를 복사했어요' : '복사하지 못했어요. 코드를 길게 눌러 복사해 주세요');
-      setTimeout(function () { location.href = store; }, ok ? 600 : 1800);
+      if (ok) {
+        toast('초대 코드를 복사했어요');
+        setTimeout(function () { location.href = store; }, 600);
+        return;
+      }
+      // 복사하지 못하면 떠나지 않는다 — 사용자가 코드를 길게 눌러 복사한 뒤
+      // 직접 스토어로 가게 한다(스토어에서 돌아오면 코드 없이 앱을 연다).
+      document.getElementById('copyFail').hidden = false;
+      document.getElementById('toStore').hidden = false;
+      document.getElementById('codeBox').scrollIntoView({ block: 'center' });
     });
   });
 
