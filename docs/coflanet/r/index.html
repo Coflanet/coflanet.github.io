@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>커플래닛 - 로스터리 원두 보기</title>
+  <meta name="description" content="커플래닛 앱에서 이 로스터리의 소개와 판매 중인 원두를 볼 수 있어요.">
+  <!-- 로스터 매장 QR 이 여는 안내 페이지(d1384 A). 주소 꼴: /coflanet/r/?id=<로스터 id>
+       '앱에서 보기'는 com.coflanet.tech.app://roastery?id=… 로 앱의 로스터리 페이지를 연다.
+       id 는 uuid 꼴일 때만 링크에 넣는다(그 밖의 값은 버린다). -->
+  <style>
+    :root { --ink: #2f2a26; --sub: #6d665f; --line: #e7e2db; --point: #6541f2; --bg: #fbf9f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.65;
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+    h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; }
+    .lead { color: var(--sub); margin: 0 0 28px; }
+    .cta { display: block; text-align: center; text-decoration: none; font-weight: 700;
+      padding: 15px 20px; border-radius: 999px; margin-bottom: 12px; }
+    .primary { background: var(--point); color: #fff; }
+    .secondary { border: 1px solid var(--line); color: var(--ink); background: #fff; }
+    .hint { color: var(--sub); font-size: 15px; margin: 20px 0 0; }
+    [hidden] { display: none !important; }
+    footer { color: var(--sub); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 40px; }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div id="ok">
+      <h1>로스터리 원두 보기</h1>
+      <p class="lead">커플래닛 앱에서 이 로스터리의 소개와 판매 중인 원두를 볼 수 있어요.</p>
+      <a class="cta primary" id="open" href="#">앱에서 보기</a>
+      <a class="cta secondary" href="https://apps.apple.com/kr/app/id6759236208">App Store에서 앱 받기</a>
+      <p class="hint">앱을 설치한 뒤 이 QR을 다시 찍으면 로스터리 페이지가 열려요.</p>
+    </div>
+    <div id="bad" hidden>
+      <h1>QR 주소를 읽지 못했어요</h1>
+      <p class="lead">매장에 붙은 QR을 다시 찍어 주세요.</p>
+      <a class="cta secondary" href="../app/">커플래닛 앱 알아보기</a>
+    </div>
+    <footer>
+      <p><a href="../app/">커플래닛 앱 소개</a></p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var id = (new URLSearchParams(location.search).get('id') || '').toLowerCase();
+      var uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+      if (!uuid.test(id)) {
+        document.getElementById('ok').hidden = true;
+        document.getElementById('bad').hidden = false;
+        return;
+      }
+      document.getElementById('open').href = 'com.coflanet.tech.app://roastery?id=' + id;
+    })();
+  </script>
+</body>
+</html>
