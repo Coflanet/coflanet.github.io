@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>페이지를 찾을 수 없어요</title>
+<!--
+  og 태그는 정적이다 — 링크 미리보기를 만드는 크롤러는 스크립트를 돌리지 않아
+  경로별로 바꿀 수 없다. 이 사이트에서 카톡 미리보기가 쓰이는 404 경로는 이유미
+  초대 링크뿐이라 og 는 초대 문구로 둔다. 탭 제목은 기본을 중립으로 두고 초대
+  경로에서만 스크립트가 바꾼다.
+-->
+<meta property="og:title" content="이유미 공동 양육 초대" />
+<meta property="og:description" content="아기 기록을 이유미에서 함께 봐요" />
+<!--
+  GitHub Pages 는 없는 경로에 이 파일 하나를 띄운다(사이트 전체 공용).
+  - /iyumi/invite/{코드 또는 토큰} : 이유미 공동 양육 초대(결재 d1270 A ②).
+    앱이 있으면 앱으로, 없으면 코드를 복사하고 스토어로 보낸다.
+    링크 형식·코드 규칙의 원본은 이유미 앱 lib/core/services/invite_service.dart
+    (linkPrefix · tokenFromLink · buildShareMessage).
+  - 그 밖의 경로 : 짧은 '페이지를 찾을 수 없어요' 안내 + 그 앱 첫 화면 링크.
+  상대 경로는 요청 주소 기준으로 풀리므로 이 파일 안에서는 절대 주소만 쓴다.
+-->
+<style>
+  :root { --ink:#171719; --sub:#46474C; --bg:#F7F7F8; --box:#FFFFFF; --tint:#FDEBD7; --primary:#FF9200; --primary-text:#A8540F; --line:#8A8C92; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#F7F7F8; --sub:#AEB0B6; --bg:#000000; --box:#1B1C1E; --tint:#3A2A17; --primary:#FF9200; --primary-text:#FFB65C; --line:#6E7076; }
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); }
+  body { font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; }
+  .wrap { max-width:480px; margin:0 auto; padding:8px; }
+  .box { display:flex; flex-direction:column; gap:12px; padding:24px; border-radius:32px; background:var(--box); margin-bottom:8px; }
+  .brand { margin:0; font-size:15px; line-height:22px; font-weight:700; color:var(--primary-text); }
+  h1 { margin:0; font-size:24px; line-height:32px; font-weight:700; }
+  .sub { margin:0; font-size:16px; line-height:24px; color:var(--sub); }
+  .code { display:flex; flex-direction:column; gap:8px; padding:16px; border-radius:16px; background:var(--tint); }
+  .code span { font-size:14px; line-height:20px; color:var(--sub); }
+  .code strong { font-size:28px; line-height:36px; font-weight:700; letter-spacing:.08em; font-variant-numeric:tabular-nums; user-select:all; -webkit-user-select:all; }
+  .btn { display:flex; align-items:center; justify-content:center; min-height:52px; padding:0 20px; border:0; border-radius:999px; font:inherit; font-size:16px; font-weight:700; text-decoration:none; cursor:pointer; text-align:center; }
+  .main { background:var(--primary); color:#171719; }
+  .ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .note { margin:0; font-size:14px; line-height:22px; color:var(--sub); }
+  .em { color:var(--ink); font-weight:600; }
+  .k { white-space:nowrap; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); max-width:calc(100% - 32px); padding:12px 20px; border-radius:999px; background:#171719; color:#FFFFFF; font-size:15px; line-height:22px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.on { opacity:1; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 이유미 초대 -->
+  <section class="box" id="invite" hidden>
+    <p class="brand">이유미</p>
+    <h1>공동 양육 초대를 받았어요</h1>
+    <p class="sub">이유미 앱에서 아기 기록을 함께 보고 쓸 수 있어요.</p>
+    <div class="code" id="codeBox" hidden>
+      <span>초대 코드</span>
+      <strong id="code"></strong>
+    </div>
+    <a class="btn main" id="open" href="#">이유미 앱에서 열기</a>
+    <p class="note em" id="noApp" hidden>앱이 열리지 않았다면 아래 버튼으로 설치해 주세요.</p>
+    <button class="btn ghost" id="install" type="button">코드 복사·설치</button>
+    <div id="copyFail" hidden>
+      <p class="note em">코드를 복사하지 못했어요. 위 코드를 길게 눌러 복사한 뒤 <span class="k">[스토어로 가기]</span>를 눌러 주세요.</p>
+    </div>
+    <a class="btn ghost store" id="toStore" href="https://apps.apple.com/kr/app/id6782919563" hidden>스토어로 가기</a>
+    <p class="note" id="noteCode" hidden>앱을 설치하고 열면 복사한 코드로 초대가 떠요. 뜨지 않으면, 이유미를 처음 설치했다면 시작 화면의 <span class="k">‘초대 코드를 받았다면’</span>을, 이미 쓰고 있다면 <span class="k">[마이]</span> → <span class="k">[초대 코드 입력]</span>을 눌러 코드를 넣어 주세요.</p>
+    <p class="note" id="noteLink" hidden>앱을 설치한 뒤 카카오톡으로 돌아와 이 링크를 한 번 더 눌러 주세요.</p>
+  </section>
+
+  <!-- 링크가 잘린 초대 -->
+  <section class="box" id="broken" hidden>
+    <p class="brand">이유미</p>
+    <h1>초대 링크가 잘렸어요</h1>
+    <p class="sub">받은 메시지의 초대 코드를 이유미 앱에 넣어 주세요. 이유미를 처음 설치했다면 시작 화면의 <span class="k">‘초대 코드를 받았다면’</span>을, 이미 쓰고 있다면 <span class="k">[마이]</span> → <span class="k">[초대 코드 입력]</span>을 눌러 코드를 넣어 주세요.</p>
+    <a class="btn main store" href="https://apps.apple.com/kr/app/id6782919563">이유미 앱 설치하기</a>
+  </section>
+
+  <!-- 그 밖의 없는 주소 -->
+  <section class="box" id="notFound">
+    <h1>페이지를 찾을 수 없어요</h1>
+    <p class="sub">주소가 바뀌었거나 없어진 페이지예요.</p>
+    <a class="btn ghost" id="home" href="#" hidden></a>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var PKG = 'com.iyumi.iyumi';
+  var IOS_STORE = 'https://apps.apple.com/kr/app/id6782919563';
+  var PLAY_STORE = 'https://play.google.com/store/apps/details?id=' + PKG;
+  // 서버 0030 과 같은 알파벳(Crockford Base32 — I·L·O·U 제외).
+  var ALPHABET = /^[0-9A-HJKMNP-TV-Z]{10}$/;
+
+  var m = location.pathname.match(/^\/iyumi\/invite\/([^\/]*)\/?$/);
+  if (!m) {
+    // 이유미 초대가 아니면 '페이지를 찾을 수 없어요' — 나갈 길로 그 앱의 첫
+    // 화면을 잇는다. 사이트 루트(/)에는 첫 화면이 없어 앱별 첫 화면으로 보낸다.
+    var HOMES = { iyumi: '이유미', todok: '토독', coflanet: '커플래닛' };
+    var first = location.pathname.split('/')[1] || '';
+    var home = document.getElementById('home');
+    if (HOMES.hasOwnProperty(first)) {
+      home.href = '/' + first + '/';
+      home.textContent = HOMES[first] + ' 첫 화면으로';
+      home.hidden = false;
+    } else if (history.length > 1) {
+      home.textContent = '이전 페이지로';
+      home.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+      home.hidden = false;
+    }
+    return;
+  }
+  document.title = '이유미 공동 양육 초대';
+  document.getElementById('notFound').hidden = true;
+
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var store = isAndroid ? PLAY_STORE : IOS_STORE;
+  var stores = document.querySelectorAll('.store');
+  for (var i = 0; i < stores.length; i++) stores[i].href = store;
+
+  // 앱의 InviteService.tokenFromLink 와 같은 규칙 — 긴 토큰을 먼저 본다.
+  var seg = '';
+  try { seg = decodeURIComponent(m[1]); } catch (e) { seg = ''; }
+  var token = null, code = null;
+  if (/^[A-Za-z0-9_-]{20,}$/.test(seg)) {
+    token = seg;
+  } else {
+    var h = seg.match(/^([0-9A-Za-z]{5})-([0-9A-Za-z]{5})$/);
+    var c = h
+      ? (h[1] + h[2]).toUpperCase().replace(/I/g, '1').replace(/L/g, '1').replace(/O/g, '0')
+      : seg.toUpperCase();
+    if (ALPHABET.test(c)) { token = c; code = c; }
+  }
+  if (!token) {
+    document.getElementById('broken').hidden = false;
+    return;
+  }
+
+  document.getElementById('invite').hidden = false;
+  var shown = code ? code.slice(0, 5) + '-' + code.slice(5) : null;
+  var appUrl = 'iyumi://invite/' + encodeURIComponent(token);
+  // 안드로이드: 카카오톡 안 브라우저·크롬 모두 intent 로 앱을 연다. 앱이 없으면
+  // 이 페이지로 돌아와(?noapp=1) 설치 안내를 보인다.
+  var back = location.origin + location.pathname + '?noapp=1';
+  var intentUrl = 'intent://invite/' + encodeURIComponent(token) +
+    '#Intent;scheme=iyumi;package=' + PKG +
+    ';S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+  var open = document.getElementById('open');
+  open.href = isAndroid ? intentUrl : appUrl;
+
+  if (shown) {
+    document.getElementById('code').textContent = shown;
+    document.getElementById('codeBox').hidden = false;
+    document.getElementById('noteCode').hidden = false;
+  } else {
+    document.getElementById('install').textContent = '이유미 앱 설치하기';
+    document.getElementById('noteLink').hidden = false;
+  }
+
+  var toastTimer;
+  function toast(text) {
+    var t = document.getElementById('toast');
+    t.textContent = text;
+    t.className = 'toast on';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = 'toast'; }, 2400);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  // 복사가 끝나야(또는 실패가 확정돼야) 다음으로 간다.
+  function copy(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { done(true); },
+        function () { done(legacyCopy(text)); }
+      );
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  document.getElementById('install').addEventListener('click', function () {
+    if (!shown) { location.href = store; return; }
+    copy(shown, function (ok) {
+      if (ok) {
+        toast('초대 코드를 복사했어요');
+        setTimeout(function () { location.href = store; }, 600);
+        return;
+      }
+      // 복사하지 못하면 떠나지 않는다 — 사용자가 코드를 길게 눌러 복사한 뒤
+      // 직접 스토어로 가게 한다(스토어에서 돌아오면 코드 없이 앱을 연다).
+      document.getElementById('copyFail').hidden = false;
+      document.getElementById('toStore').hidden = false;
+      document.getElementById('codeBox').scrollIntoView({ block: 'center' });
+    });
+  });
+
+  // 앱이 없다고 볼 때 — 설치 버튼을 앞세운다.
+  function showNoApp() {
+    document.getElementById('noApp').hidden = false;
+    open.className = 'btn ghost';
+    document.getElementById('install').className = 'btn main';
+  }
+
+  // 아이폰: 앱이 없으면 커스텀 스킴이 아무 일도 안 한다 — 잠시 뒤에도 이 화면이
+  // 보이면 설치 안내를 띄운다.
+  open.addEventListener('click', function () {
+    setTimeout(function () {
+      if (!document.hidden) showNoApp();
+    }, 1600);
+  });
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('noapp') === '1') {
+    showNoApp();
+    return;
+  }
+  // 안드로이드는 한 번 저절로 앱을 연다(같은 탭에서 한 번만 — 뒤로 오면 다시 안 함).
+  // 아이폰은 앱이 없을 때 사파리가 '주소가 유효하지 않음' 창을 띄워, 누를 때만 연다.
+  if (isAndroid) {
+    var key = 'iyumi-invite-tried:' + token;
+    var tried = false;
+    try { tried = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch (e) { tried = false; }
+    if (!tried) location.href = intentUrl;
+  }
+})();
+</script>
+</body>
+</html>
