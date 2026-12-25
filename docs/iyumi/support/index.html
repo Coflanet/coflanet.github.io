@@ -9,7 +9,7 @@
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--fg);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-    line-height:1.7; }
+    line-height:1.7; word-break:keep-all; }
   .wrap { max-width:680px; margin:0 auto; padding:48px 20px 96px; }
   h1 { font-size:1.8rem; margin:0 0 6px; }
   h2 { font-size:1.2rem; margin:36px 0 10px; padding-top:14px; border-top:1px solid var(--line); }
@@ -17,6 +17,7 @@
   .card { background:#fff6ec; border:1px solid #f6d9b8; border-radius:12px; padding:18px 20px; margin:20px 0; }
   .card a { color:var(--accent); font-weight:600; text-decoration:none; }
   table { width:100%; border-collapse:collapse; margin:12px 0; font-size:.95rem; }
+  table { word-break:normal; }
   th, td { border:1px solid var(--line); padding:9px 11px; text-align:left; }
   th { background:#f6f8fa; width:34%; }
   a { color:var(--accent); }
@@ -52,11 +53,11 @@
 
   <details>
     <summary>로그인을 꼭 해야 하나요?</summary>
-    <p>아니요. 이유미는 로그인 없이도 모든 핵심 기능을 사용할 수 있습니다. 기록과 아기 정보는 기본적으로 이 기기에만 저장됩니다.</p>
+    <p>레시피와 가이드는 로그인 없이 볼 수 있습니다. 아기를 등록하거나 기록을 남기려면 로그인해야 합니다. 카카오·Google·이메일로 로그인할 수 있고, iPhone에서는 Apple로도 로그인할 수 있습니다.</p>
   </details>
   <details>
     <summary>아기 정보와 기록은 어디에 저장되나요?</summary>
-    <p>기본적으로 사용자의 기기에만 저장됩니다(로컬 우선). 앱을 삭제하면 함께 삭제되니, 필요하시면 PDF 내보내기로 백업해 두세요.</p>
+    <p>로그인한 뒤 남긴 기록과 사진은 기기에도, 서버(클라우드)에도 저장됩니다. 앱만 지우면 계정과 서버의 기록은 남습니다. 앱을 다시 설치해 같은 계정으로 로그인하면 서버의 기록을 다시 불러옵니다. 다만 서버에 아직 올라가지 않은 기록(인터넷이 끊긴 동안 남긴 기록 등)은 앱을 지우면 다시 불러올 수 없습니다.</p>
   </details>
   <details>
     <summary>AI 코치 답변을 의학적으로 믿어도 되나요?</summary>
@@ -64,11 +65,11 @@
   </details>
   <details>
     <summary>데이터·계정 삭제를 요청하고 싶어요.</summary>
-    <p>앱 내에서 데이터를 직접 삭제하거나 앱을 삭제하시면 기기 내 정보가 파기됩니다. 계정·서버 데이터 삭제는 <a href="../account-deletion/">계정·데이터 삭제 안내</a>를 참고하시거나 위 이메일로 연락 주세요.</p>
+    <p>앱만 지우면 계정과 서버의 기록은 남습니다. 계정을 지우려면 앱에서 [마이] → [설정]을 누른 뒤 맨 아래 [회원탈퇴]를 눌러 주세요. 앱을 이미 지웠거나 로그인이 안 되면 위 이메일로 연락 주세요. 자세한 내용은 <a href="../account-deletion/">계정·데이터 삭제 안내</a>를 참고해 주세요.</p>
   </details>
   <details>
     <summary>음성 명령·알림이 동작하지 않아요.</summary>
-    <p>기기 설정에서 이유미의 마이크·알림 권한이 허용되어 있는지 확인해 주세요. 그래도 안 되면 이메일로 기기 모델과 함께 문의해 주세요.</p>
+    <p>기기 설정에서 이유미의 마이크·알림 권한(iPhone은 음성 인식 권한도)이 허용되어 있는지 확인해 주세요. 알림은 앱의 [마이] → [설정] → [알림 설정]에서도 확인할 수 있습니다. 그래도 안 되면 이메일로 기기 모델과 함께 문의해 주세요.</p>
   </details>
 
   <footer>© 이유미(iyumi) · <a href="../privacy/">개인정보처리방침</a> · <a href="../account-deletion/">계정·데이터 삭제</a></footer>
