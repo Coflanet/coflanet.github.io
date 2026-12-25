@@ -4,32 +4,177 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
-<title>토독(Todok)</title>
+<title>토독(Todok) - 폰에서 기계식 키보드 소리가 나는 키보드 앱</title>
+<meta name="description" content="토독은 폰에서 기계식 키보드 소리가 나는 키보드 앱이에요. 화면을 두드리는 것은 무료이고, 토독 Pro를 쓰면 메시지·메모 같은 다른 앱에서도 그 소리로 입력해요.">
+<link rel="canonical" href="https://coflanet.github.io/todok/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="토독">
+<meta property="og:title" content="토독(Todok) - 폰에서 기계식 키보드 소리가 나는 키보드 앱">
+<meta property="og:description" content="토독은 폰에서 기계식 키보드 소리가 나는 키보드 앱이에요. 화면을 두드리는 것은 무료이고, 토독 Pro를 쓰면 메시지·메모 같은 다른 앱에서도 그 소리로 입력해요.">
+<meta property="og:url" content="https://coflanet.github.io/todok/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "토독",
+  "alternateName": "Todok",
+  "description": "토독은 폰에서 기계식 키보드 소리가 나는 키보드 앱이에요. 화면을 두드리는 것은 무료이고, 토독 Pro를 쓰면 메시지·메모 같은 다른 앱에서도 그 소리로 입력해요.",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://coflanet.github.io/todok/",
+  "operatingSystem": "iOS 15.0 이상 (다른 앱에서 쓰는 토독 키보드는 iOS 16.0 이상), Android 7.0 이상",
+  "installUrl": [
+    "https://apps.apple.com/kr/app/id6826256062",
+    "https://play.google.com/store/apps/details?id=app.todok.todok"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "토독 앱",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    {
+      "@type": "Offer",
+      "name": "토독 Pro 월 구독",
+      "price": "1100",
+      "priceCurrency": "KRW",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "1100",
+        "priceCurrency": "KRW",
+        "billingDuration": "P1M"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "토독 Pro 평생권",
+      "price": "17000",
+      "priceCurrency": "KRW"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "티알스튜디오",
+    "alternateName": "TR Studio",
+    "email": "team.trstudio@gmail.com"
+  }
+}
+</script>
 <style>
-  :root { --fg:#1f2328; --muted:#57606a; --accent:#E8742C; --line:#e6e8eb; --bg:#ffffff; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e6e8eb; --muted:#9aa1a9; --line:#30363d; --bg:#141619; } }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-    line-height:1.7; word-break:keep-all; }
-  .wrap { max-width:760px; margin:0 auto; padding:48px 20px 96px; }
-  h1 { font-size:1.9rem; margin:0 0 4px; }
-  p { margin:0 0 20px; }
-  ul { list-style:none; padding:0; margin:24px 0; }
-  li { margin:10px 0; }
-  a { color:var(--accent); }
-  .muted { color:var(--muted); font-size:.92rem; }
+:root{--fg:#1f2328;--muted:#4b535c;--line:#e3e6e9;--bg:#fff;--soft:#f7f8f9;--accent:#E8742C;--link:#9a4a0c}
+@media(prefers-color-scheme:dark){:root{--fg:#e6e8eb;--muted:#a9b0b8;--line:#30363d;--bg:#141619;--soft:#1c1f23;--link:#f5a562}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:640px;margin:0 auto;padding:32px 20px 64px}
+h1{text-wrap:balance;font-size:1.6rem;line-height:1.35;margin:0 0 16px}
+h2{font-size:1.25rem;line-height:1.4;margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;line-height:1.5;margin:24px 0 4px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.2em}
+a{color:var(--link)}
+.lead{font-size:1.08rem}
+.note{color:var(--muted);font-size:.92rem}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.stores a{flex:1 1 200px;text-align:center;padding:13px 16px;border:2px solid var(--accent);border-radius:12px;color:var(--fg);font-weight:700;text-decoration:none}
+.box{background:var(--soft);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.links{list-style:none;padding:0}
+.links a{display:inline-block;padding:10px 0}
+footer a{display:inline-block;padding:10px 0}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>토독 (Todok)</h1>
-  <p>두드리면 바로 나는 기계식 키보드 소리. 내가 조립한 소리로 다른 앱에서도 타이핑하는 앱.</p>
-  <ul>
-    <li><a href="./privacy/">개인정보처리방침 →</a></li>
-    <li><a href="./support/">고객지원 / 문의 →</a></li>
-  </ul>
-  <p class="muted">문의: <a href="mailto:team.trstudio@gmail.com">team.trstudio@gmail.com</a></p>
+<main class="wrap">
+<h1>토독(Todok), 폰에서 기계식 키보드 소리가 나는 키보드 앱</h1>
+<p class="lead">토독은 아이폰과 안드로이드폰에서 기계식 키보드 소리가 나는 키보드 앱이에요. 화면을 두드리면 타건음(키보드를 칠 때 나는 소리)이 나요.</p>
+<ul>
+<li>소리: 스위치 네 종류, 모두 9가지</li>
+<li>다른 앱: 토독 Pro를 쓰고 키보드를 토독으로 바꾸면 메시지, 메모, 검색창에서도 타건음과 함께 입력해요 (아이폰은 iOS 16.0 이상)</li>
+<li>가격: 앱은 무료, 토독 Pro는 월 구독 ₩1,100 또는 평생권 ₩17,000 (2026년 12월 25일 기준)</li>
+<li>로그인 없이 열자마자 쓸 수 있고, 광고가 없어요</li>
+</ul>
+<div class="stores">
+<a href="https://apps.apple.com/kr/app/id6826256062">App Store에서 받기</a>
+<a href="https://play.google.com/store/apps/details?id=app.todok.todok">Google Play에서 받기</a>
 </div>
+
+<h2>폰에서 기계식 키보드 소리가 나게 하는 방법</h2>
+<ol>
+<li>App Store나 Google Play에서 토독을 받아요.</li>
+<li>앱을 열고 화면을 두드려요. 여기까지는 무료로 쓸 수 있어요. 아이폰은 무음 모드를 꺼 주세요.</li>
+<li>다른 앱에서도 쓰려면 토독 Pro를 시작해요. 처음 한 번은 7일 무료 체험을 할 수 있어요. 아이폰에서는 iOS 16.0 이상이어야 다른 앱에서 토독 키보드를 쓸 수 있어요.</li>
+<li>토독 키보드를 켜요. 아이폰은 설정 &gt; 토독 &gt; 키보드에서 '토독'과 '전체 접근 허용'을 켜요. 안드로이드는 토독 앱 설정의 '키보드 켜는 법' 화면에서 [키보드 켜기]를 눌러 켜요.</li>
+<li>키보드를 토독으로 바꿔요. 아이폰은 글자를 입력하는 곳에서 지구본 아이콘을 길게 눌러 [토독]을 골라요. 안드로이드는 토독 앱 설정의 '키보드 켜는 법' 화면에서 [키보드 바꾸기]를 눌러 [토독]을 골라요.</li>
+</ol>
+
+<h2>토독에서 할 수 있는 것</h2>
+<h3>내 타건음을 찾고 싶을 때</h3>
+<p>스위치는 네 종류, 모두 9가지예요. 바꿔 가며 마음에 드는 소리를 찾아요.</p>
+<ul>
+<li>클리키: 찰칵</li>
+<li>택타일: 또각</li>
+<li>리니어: 스윽</li>
+<li>저소음: 스르륵</li>
+</ul>
+<p>보강판(알루미늄, 황동, 폴리카보네이트)과 폼을 바꾸면 같은 스위치도 소리가 달라져요.</p>
+<h3>키보드를 꾸미고 싶을 때</h3>
+<p>키캡 모양(기본, 라운드, 딥디쉬)과 재질(무광, 반투명, 투명), 키캡 색, 케이스 색, 라이트를 골라요. 토독이 만든 스킨 16개도 있어요. 4개는 무료로 적용할 수 있고, 나머지는 토독 Pro에서 적용할 수 있어요.</p>
+<h3>마음에 든 조합을 남길 때</h3>
+<p>소리와 외형을 한 벌로 내 보드에 저장해요. 타건 화면에서는 연타 콤보와 오늘 두드린 횟수를 볼 수 있어요.</p>
+<h3>메시지를 쓸 때도 듣고 싶을 때 (토독 Pro)</h3>
+<p>휴대폰 설정에서 토독 키보드를 켜고 키보드를 토독으로 바꾸면 메시지, 메모, 검색창에서 타건음과 함께 입력해요. 한글 두벌식, 영문, 숫자, 기호, 이모지를 쓸 수 있어요.</p>
+
+<h2>지원 기기와 가격</h2>
+<div class="box">
+<ul>
+<li>아이폰: iOS 15.0 이상 (다른 앱에서 쓰는 토독 키보드는 iOS 16.0 이상)</li>
+<li>안드로이드: Android 7.0 이상</li>
+<li>토독 앱: 무료로 받아 쓸 수 있어요.</li>
+<li>토독 Pro 월 구독: ₩1,100 (한 달마다 자동 갱신)</li>
+<li>토독 Pro 평생권: ₩17,000 (한 번 구매)</li>
+<li>7일 무료 체험: 앱에서 한 번만 시작할 수 있고, 끝나도 자동으로 결제되지 않아요.</li>
+</ul>
+</div>
+<p>토독 Pro에서는 다음 기능을 쓸 수 있어요.</p>
+<ul>
+<li>다른 앱에서 내가 조립한 소리로 쓰는 토독 키보드</li>
+<li>물결, 무지개, 파문 같은 라이트</li>
+<li>키 하나씩 꾸미기와 색 직접 고르기</li>
+<li>모든 스킨 적용</li>
+<li>내 보드 20개까지 저장 (무료는 3개)</li>
+</ul>
+<p class="note">가격은 2026년 12월 25일 대한민국 <a href="https://apps.apple.com/kr/app/id6826256062">App Store</a>와 <a href="https://play.google.com/store/apps/details?id=app.todok.todok">Google Play</a> 기준이에요.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>토독은 무료로 쓸 수 있어요?</h3>
+<p>네, 앱에서 두드리고 소리를 조립하는 기능은 무료로 쓸 수 있어요. 다른 앱에서 내 타건음으로 입력하려면 토독 Pro가 필요해요.</p>
+<h3>메신저나 메모 앱에서도 키보드 소리가 나게 할 수 있어요?</h3>
+<p>네, 토독 Pro를 쓰는 동안 토독 키보드를 켜고 키보드를 토독으로 바꾸면 메시지, 메모, 검색창에서 타건음과 함께 입력할 수 있어요. 아이폰은 iOS 16.0 이상이어야 해요. 토독 Pro가 없으면 토독 키보드에서 폰의 기본 키보드 소리가 나요.</p>
+<h3>아이폰에서 소리가 안 나요. 왜 그래요?</h3>
+<p>토독 앱은 아이폰이 무음 모드면 소리가 나지 않아요. 무음 모드를 끄고 다시 두드려 주세요. 토독 Pro로 다른 앱에서 타건음을 들으려면 아이폰 설정에서 토독 키보드의 '전체 접근 허용'을 켜고, 키보드를 토독으로 바꿔 주세요.</p>
+<h3>내가 입력한 글자가 저장되거나 전송돼요?</h3>
+<p>입력한 글자는 저장하거나 보내지 않아요. 앱 사용 통계는 동의한 경우에만 보내요. 자세한 내용은 <a href="./privacy/">개인정보처리방침</a>에서 확인해 주세요.</p>
+<h3>월 구독은 어떻게 해지해요?</h3>
+<p>아이폰은 설정 &gt; Apple ID &gt; 구독에서 해지해요. 안드로이드는 Play 스토어 &gt; 프로필 &gt; 결제 및 정기 결제 &gt; 정기 결제에서 해지해요. 평생권을 구매해도 월 구독은 자동으로 해지되지 않아요. 구매한 뒤 위 화면에서 직접 해지해 주세요.</p>
+
+<h2>토독 받기</h2>
+<div class="stores">
+<a href="https://apps.apple.com/kr/app/id6826256062">App Store에서 받기</a>
+<a href="https://play.google.com/store/apps/details?id=app.todok.todok">Google Play에서 받기</a>
+</div>
+
+<h2>약관과 고객지원</h2>
+<ul class="links">
+<li><a href="./terms/">이용약관</a></li>
+<li><a href="./privacy/">개인정보처리방침</a></li>
+<li><a href="./support/">고객지원·문의</a></li>
+</ul>
+
+<footer>
+<p>만든 곳: 티알스튜디오(TR Studio)<br>
+문의: <a href="mailto:team.trstudio@gmail.com">team.trstudio@gmail.com</a></p>
+</footer>
+</main>
 </body>
 </html>
