@@ -37,9 +37,9 @@ h1{margin:24px 0 0;font-size:22px;line-height:1.35}
 <body>
 <div class="wrap">
   <div class="mark t">todok<b>.</b></div>
-  <h1 class="t">이 보드를 토독에서 받아 보세요</h1>
+  <h1 class="t" id="head">이 보드를 토독에서 받아 보세요</h1>
   <p class="name t" id="name">얼음</p>
-  <div class="card">
+  <div class="card" id="card">
     <img src="board.png" alt="얼음 보드" width="560" height="653">
     <p class="sound t" id="sound" hidden></p>
   </div>
@@ -48,17 +48,19 @@ h1{margin:24px 0 0;font-size:22px;line-height:1.35}
     <a class="btn sub" href="https://apps.apple.com/app/id6826256062">App Store</a>
     <a class="btn sub" href="https://play.google.com/store/apps/details?id=app.todok.todok">Google Play</a>
   </div>
-  <p class="note t">토독을 설치한 뒤 이 링크를 한 번 더 눌러 주세요. 토독에서 이 보드가 바로 열려요.</p>
+  <p class="note t" id="note">토독을 설치한 뒤 이 링크를 한 번 더 눌러 주세요. 토독에서 이 보드가 바로 열려요.</p>
 </div>
 <script>
 (function(){
-  var N={"clicky":"클리키","clicky_lite":"클리키 라이트","tactile":"택타일","tactile_soft":"택타일 소프트","linear":"리니어","linear_heavy":"리니어 헤비","linear_soft":"스르륵","linear_heavy_soft":"쓰르륵","bubble":"보글","plate_alu":"알루미늄","plate_brass":"황동","plate_pc":"폴리카보네이트","foam_off":"폼 없음","foam_on":"폼 장착"};
+  var N={"clicky":"클리키","clicky_lite":"볼펜","tactile":"택타일","tactile_soft":"찰흙","linear":"리니어","linear_heavy":"썰매","linear_soft":"스르륵","linear_heavy_soft":"쓰르륵","bubble":"보글","sm_035":"도자기","sm_041":"실로폰","sm_037":"용수철","draft_spring":"놋그릇","sm_039":"공깃돌","sm_040":"주사위","sm_044":"자물쇠","sm_042":"코르크","sm_043":"유리컵","sm_045":"구슬","sm_046":"고드름","sm_047":"은박지","sm_048":"집게","sm_049":"동전","sm_050":"옷핀","sm_017":"볼링공","sm_018":"절구","sm_020":"장구","sm_021":"도토리","sm_022":"항아리","sm_023":"낙엽","sm_024":"짚단","sm_034":"신문지","sm_027":"비누","sm_028":"두레박","sm_030":"찻잔","draft_lowpro":"분필","sm_032":"도마","sm_019":"통나무","draft_dome":"방석","sm_033":"필통","sm_004":"도화지","sm_005":"부채","sm_010":"싸락눈","sm_012":"비단","sm_011":"얼음","sm_013":"타일","sm_016":"성냥","sm_006":"달력","sm_008":"주판","plate_alu":"알루미늄","plate_brass":"황동","plate_pc":"폴리카보네이트","plate_fr4":"유리섬유(FR4)","foam_off":"폼 없음","foam_on":"폼 장착","foam_pe":"얇은 시트(PE)"};
   var q=new URLSearchParams(location.search);
   var sw=q.get('sw'),pl=q.get('pl'),fo=q.get('fo');
   if(N[sw]){document.getElementById('name').textContent="얼음"+' · '+N[sw];}
-  if(N[sw]&&N[pl]&&N[fo]){var s=document.getElementById('sound');s.textContent='소리 · '+N[sw]+' · '+N[pl]+' · '+N[fo];s.hidden=false;}
+  if(N[sw]&&N[pl]&&N[fo]){var s=document.getElementById('sound');s.textContent='사운드 · '+N[sw]+' · '+N[pl]+' · '+N[fo];s.hidden=false;}
   var a=new URLSearchParams();a.set('skin',"skin_ice_clear");
   ['sw','pl','fo','src'].forEach(function(k){var v=q.get(k);if(v&&/^[a-z0-9_-]{1,40}$/.test(v))a.set(k,v);});
+  var h=location.hash;
+  if(/^#b=[0-9]+\.[A-Za-z0-9_-]+$/.test(h))a.set('b',h.slice(3));
   document.getElementById('open').href='todok://board?'+a.toString();
 })();
 </script>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꾸민 보드 · 토독</title>
+<meta name="description" content="이 보드를 토독에서 받아 보세요">
+<meta property="og:type" content="website">
+<meta property="og:title" content="꾸민 보드 · 토독">
+<meta property="og:description" content="이 보드를 토독에서 받아 보세요">
+
+
+<meta name="twitter:card" content="summary">
+<!-- 짓는 곳: tool/capture/board_link_pages_capture_test.dart (손으로 고치지 않는다) -->
+<style>
+:root{--paper:#F7F7F8;--card:#FFFFFF;--raised:#70737C14;--ink:#171719;--gray:#6B6E77;
+  --accent:#FF4F00;--on-accent:#FFFFFF}
+@media (prefers-color-scheme: dark){:root{--paper:#000000;--card:#262729;--raised:#5A5C63;--ink:#F7F7F8;--gray:#989BA2}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;word-break:keep-all}
+.wrap{max-width:420px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column}
+.mark{font-weight:800;font-size:26px;letter-spacing:-.02em}.mark b{color:var(--accent)}
+.t{padding:0 4px}
+h1{margin:24px 0 0;font-size:22px;line-height:1.35}
+.name{margin:4px 0 0;color:var(--gray);font-size:16px}
+.card{margin-top:24px;background:var(--card);border-radius:20px;padding:16px 16px 20px}
+.card img{display:block;width:100%;max-width:280px;margin:0 auto;height:auto}
+.sound{margin:24px 0 0;font-size:13px;color:var(--gray)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;font-size:16px;font-weight:700;
+  text-decoration:none;color:var(--ink);background:var(--raised)}
+.main{margin-top:24px;background:var(--accent);color:var(--on-accent)}
+.row{display:flex;gap:8px;margin-top:8px}.row .btn{flex:1}
+.note{margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--gray)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mark t">todok<b>.</b></div>
+  <h1 class="t" id="head">이 보드를 토독에서 받아 보세요</h1>
+  <p class="name t" id="name">꾸민 보드</p>
+  <div class="card" id="card">
+
+    <p class="sound t" id="sound" style="margin-top:4px" hidden></p>
+  </div>
+  <a class="btn main" id="open" href="todok:&#47;&#47;board?skin=skin_custom">토독 앱에서 열기</a>
+  <div class="row">
+    <a class="btn sub" href="https://apps.apple.com/app/id6826256062">App Store</a>
+    <a class="btn sub" href="https://play.google.com/store/apps/details?id=app.todok.todok">Google Play</a>
+  </div>
+  <p class="note t" id="note">토독을 설치한 뒤 이 링크를 한 번 더 눌러 주세요. 토독에서 이 보드가 바로 열려요.</p>
+</div>
+<script>
+(function(){
+  var N={"clicky":"클리키","clicky_lite":"볼펜","tactile":"택타일","tactile_soft":"찰흙","linear":"리니어","linear_heavy":"썰매","linear_soft":"스르륵","linear_heavy_soft":"쓰르륵","bubble":"보글","sm_035":"도자기","sm_041":"실로폰","sm_037":"용수철","draft_spring":"놋그릇","sm_039":"공깃돌","sm_040":"주사위","sm_044":"자물쇠","sm_042":"코르크","sm_043":"유리컵","sm_045":"구슬","sm_046":"고드름","sm_047":"은박지","sm_048":"집게","sm_049":"동전","sm_050":"옷핀","sm_017":"볼링공","sm_018":"절구","sm_020":"장구","sm_021":"도토리","sm_022":"항아리","sm_023":"낙엽","sm_024":"짚단","sm_034":"신문지","sm_027":"비누","sm_028":"두레박","sm_030":"찻잔","draft_lowpro":"분필","sm_032":"도마","sm_019":"통나무","draft_dome":"방석","sm_033":"필통","sm_004":"도화지","sm_005":"부채","sm_010":"싸락눈","sm_012":"비단","sm_011":"얼음","sm_013":"타일","sm_016":"성냥","sm_006":"달력","sm_008":"주판","plate_alu":"알루미늄","plate_brass":"황동","plate_pc":"폴리카보네이트","plate_fr4":"유리섬유(FR4)","foam_off":"폼 없음","foam_on":"폼 장착","foam_pe":"얇은 시트(PE)"};
+  var q=new URLSearchParams(location.search);
+  var sw=q.get('sw'),pl=q.get('pl'),fo=q.get('fo');
+  if(N[sw]){document.getElementById('name').textContent="꾸민 보드"+' · '+N[sw];}
+  if(N[sw]&&N[pl]&&N[fo]){var s=document.getElementById('sound');s.textContent='사운드 · '+N[sw]+' · '+N[pl]+' · '+N[fo];s.hidden=false;}
+  var a=new URLSearchParams();a.set('skin',"skin_custom");
+  ['sw','pl','fo','src'].forEach(function(k){var v=q.get(k);if(v&&/^[a-z0-9_-]{1,40}$/.test(v))a.set(k,v);});
+  var h=location.hash;
+  if(/^#b=[0-9]+\.[A-Za-z0-9_-]+$/.test(h))a.set('b',h.slice(3));
+  // 중간에서 잘린 조각은 모양(`판.글자`)만으로 못 거른다 — 앱처럼 풀어 읽어 본다. 판 1 은 JSON, 판 2 는 zlib 으로
+  // 압축한 JSON(기본값과 같은 칸은 없다). 더 새 판은 앱이 업데이트를 말한다.
+  function readable(code){
+    var p=code.split('.'),v=+p[0];
+    if(v>2)return Promise.resolve(true);
+    if(code.length>8000)return Promise.resolve(false);
+    var text;
+    try{var t=p[1].replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';text=atob(t);}catch(e){return Promise.resolve(false);}
+    function doc(json){
+      try{var d=JSON.parse(json);return !!(d&&typeof d==='object'&&!Array.isArray(d)&&(v===2||(d.base&&typeof d.base==='object')));}catch(e){return false;}
+    }
+    if(v===1)return Promise.resolve(doc(text));
+    // 풀 줄 모르는 옛 브라우저는 앱에 맡긴다.
+    if(!window.DecompressionStream)return Promise.resolve(true);
+    var bytes=Uint8Array.from(text,function(c){return c.charCodeAt(0);});
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).text().then(doc,function(){return false;});
+  }
+  // 주소의 조각만 바꿔 다시 붙여 넣으면 문서가 새로 안 열린다 — 다시 읽어 판정한다.
+  window.addEventListener('hashchange',function(){location.reload();});
+  function show(){
+    if(!a.has('b')){
+      document.getElementById('head').textContent="보드를 읽지 못했어요";
+      document.getElementById('name').textContent="링크가 잘렸거나 손상됐어요. 보낸 분에게 링크를 다시 받아 주세요.";
+      ['card','open'].forEach(function(i){document.getElementById(i).style.display='none';});
+      var row=document.querySelector('.row'),note=document.getElementById('note');
+      note.textContent="토독이 없으면 아래에서 설치한 뒤, 새로 받은 링크를 눌러 주세요.";
+      row.parentNode.insertBefore(note,row);
+    }
+    document.getElementById('open').href='todok://board?'+a.toString();
+  }
+  if(a.has('b')){
+    readable(a.get('b')).then(function(good){if(!good)a.delete('b');show();});
+  }else{show();}
+  document.getElementById('open').href='todok://board?'+a.toString();
+})();
+</script>
+</body>
+</html>
